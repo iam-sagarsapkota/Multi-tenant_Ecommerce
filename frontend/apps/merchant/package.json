@@ -1,0 +1,20 @@
+{
+  "name": "@saas/merchant",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.22",
+    "@saas/api-client": "^0.0.0",
+    "@saas/ui": "^0.0.0",
+    "@tanstack/react-query": "^5.108.8",
+    "react-hook-form": "^7.93.0",
+    "react-router": "^8.5.5",
+    "zod": "^4.6.7"
+  }
+}

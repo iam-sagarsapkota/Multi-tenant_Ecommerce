@@ -1,0 +1,13 @@
+-c base.txt
+-r base.in
+pytest
+pytest-django
+pytest-cov
+factory-boy
+freezegun
+ruff
+mypy
+django-stubs[compatible-mypy]
+djangorestframework-stubs
+pre-commit
+types-python-dateutil

@@ -1,0 +1,11 @@
+django==6.1.4
+djangorestframework
+drf-spectacular
+django-environ
+psycopg[binary]
+argon2-cffi
+celery[redis]
+gunicorn
+djangorestframework-simplejwt
+python-dateutil
+fpdf2

@@ -1,0 +1,1485 @@
+openapi: 3.0.3
+info:
+  title: SaaS E-commerce API
+  version: 1.0.0
+paths:
+  /api/v1/auth/invitations/accept/:
+    post:
+      operationId: auth_invitations_accept_create
+      description: |-
+        New account: send full_name + password; the response starts a session like sign-up does.
+        Existing account: call while logged in as the invited email (else 401 login_required).
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AcceptInvite'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InviteAccepted'
+          description: ''
+  /api/v1/auth/invitations/preview/:
+    post:
+      operationId: auth_invitations_preview_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InviteToken'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InviteToken'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InviteToken'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitePreview'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/auth/me/stores/:
+    get:
+      operationId: auth_me_stores_list
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tenant'
+          description: ''
+  /api/v1/auth/password-reset/:
+    post:
+      operationId: auth_password_reset_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '202':
+          description: No response body
+  /api/v1/auth/password-reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/auth/signup/:
+    post:
+      operationId: auth_signup_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Signup'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Signup'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Signup'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignupSession'
+          description: ''
+  /api/v1/auth/slug-availability/:
+    get:
+      operationId: auth_slug_availability_retrieve
+      parameters:
+      - in: query
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlugAvailability'
+          description: ''
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Token'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Token'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Token'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/auth/verify-email/resend/:
+    post:
+      operationId: auth_verify_email_resend_create
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          description: No response body
+  /api/v1/merchant/billing/invoices/:
+    get:
+      operationId: merchant_billing_invoices_list
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInvoiceList'
+          description: ''
+  /api/v1/merchant/billing/invoices/{id}/:
+    get:
+      operationId: merchant_billing_invoices_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+          description: ''
+  /api/v1/merchant/billing/invoices/{id}/pdf/:
+    get:
+      operationId: merchant_billing_invoices_pdf_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/merchant/billing/plans/:
+    get:
+      operationId: merchant_billing_plans_list
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/merchant/billing/subscription/:
+    get:
+      operationId: merchant_billing_subscription_retrieve
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/merchant/billing/subscription/cancel/:
+    post:
+      operationId: merchant_billing_subscription_cancel_create
+      description: Cancel at period end (no refund for the current period).
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/merchant/billing/subscription/change-plan/:
+    post:
+      operationId: merchant_billing_subscription_change_plan_create
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePlan'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePlan'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePlan'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/merchant/billing/subscription/resume/:
+    post:
+      operationId: merchant_billing_subscription_resume_create
+      description: Undo a cancellation before the period ends.
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/merchant/onboarding/:
+    get:
+      operationId: merchant_onboarding_retrieve
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Onboarding'
+          description: ''
+  /api/v1/merchant/onboarding/publish/:
+    post:
+      operationId: merchant_onboarding_publish_create
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+          description: ''
+  /api/v1/merchant/onboarding/store-details/:
+    get:
+      operationId: merchant_onboarding_store_details_retrieve
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreDetails'
+          description: ''
+    put:
+      operationId: merchant_onboarding_store_details_update
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreDetails'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoreDetails'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoreDetails'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreDetails'
+          description: ''
+  /api/v1/merchant/staff/invitations/:
+    post:
+      operationId: merchant_staff_invitations_create
+      description: Invite by email; sending again to the same address re-sends with
+        a fresh 72 h link.
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Invite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Invite'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Member'
+          description: ''
+  /api/v1/merchant/staff/members/:
+    get:
+      operationId: merchant_staff_members_list
+      description: Active members and pending invitations.
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Member'
+          description: ''
+  /api/v1/merchant/staff/members/{id}/:
+    patch:
+      operationId: merchant_staff_members_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Member'
+          description: ''
+    delete:
+      operationId: merchant_staff_members_destroy
+      description: Remove a member, or revoke a pending invitation.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/staff/permissions/:
+    get:
+      operationId: merchant_staff_permissions_list
+      description: Every permission code, for building custom roles (owner-only codes
+        can't be picked).
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Permission'
+          description: ''
+  /api/v1/merchant/staff/roles/:
+    get:
+      operationId: merchant_staff_roles_list
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+          description: ''
+    post:
+      operationId: merchant_staff_roles_create
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/merchant/staff/roles/{id}/:
+    put:
+      operationId: merchant_staff_roles_update
+      description: Custom roles only; system roles can't be changed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+    delete:
+      operationId: merchant_staff_roles_destroy
+      description: Custom roles only; system roles can't be changed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/tenant/:
+    get:
+      operationId: merchant_tenant_retrieve
+      description: The store selected by X-Tenant-ID, with the caller's role and permission
+        codes.
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentTenant'
+          description: ''
+  /api/v1/store/info/:
+    get:
+      operationId: store_info_retrieve
+      description: 'Public store header. `is_open`: published and subscription not
+        expired (FR-BIL-04).'
+      tags:
+      - store
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreInfo'
+          description: ''
+components:
+  schemas:
+    AcceptInvite:
+      type: object
+      description: full_name and password only when the invited email has no account
+        yet.
+      properties:
+        token:
+          type: string
+          maxLength: 500
+        full_name:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - token
+    AccessToken:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - access
+      - user
+    BlankEnum:
+      enum:
+      - ''
+    ChangePlan:
+      type: object
+      properties:
+        plan_code:
+          type: string
+        interval:
+          $ref: '#/components/schemas/IntervalEnum'
+      required:
+      - interval
+      - plan_code
+    CurrentTenant:
+      type: object
+      description: 'The selected store plus what the caller may do in it (FR-RBAC-06:
+        the UI hides the rest).'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TenantStatusEnum'
+          readOnly: true
+        pan_vat_no:
+          type: string
+          readOnly: true
+        role:
+          type: string
+          readOnly: true
+        permissions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - id
+      - name
+      - pan_vat_no
+      - permissions
+      - role
+      - slug
+      - status
+    Email:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    IntervalEnum:
+      enum:
+      - monthly
+      - yearly
+      type: string
+      description: |-
+        * `monthly` - Monthly
+        * `yearly` - Yearly
+    Invite:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        role_id:
+          type: string
+          format: uuid
+      required:
+      - email
+      - role_id
+    InviteAccepted:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+        tenant:
+          $ref: '#/components/schemas/Tenant'
+      required:
+      - tenant
+      - user
+    InvitePreview:
+      type: object
+      properties:
+        store_name:
+          type: string
+        role:
+          type: string
+        email:
+          type: string
+          format: email
+        has_account:
+          type: boolean
+      required:
+      - email
+      - has_account
+      - role
+      - store_name
+    InviteToken:
+      type: object
+      properties:
+        token:
+          type: string
+          maxLength: 500
+      required:
+      - token
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        number:
+          type: string
+          maxLength: 32
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        plan:
+          type: string
+        interval:
+          $ref: '#/components/schemas/IntervalEnum'
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        amount:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        vat:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        total:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/InvoiceStatusEnum'
+        due_at:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created_at
+      - due_at
+      - id
+      - interval
+      - kind
+      - number
+      - period_end
+      - period_start
+      - plan
+      - total
+      - vat
+    InvoiceStatusEnum:
+      enum:
+      - open
+      - paid
+      - void
+      type: string
+      description: |-
+        * `open` - Open
+        * `paid` - Paid
+        * `void` - Void
+    KeyEnum:
+      enum:
+      - store_details
+      - first_product
+      - shipping
+      - payment
+      type: string
+      description: |-
+        * `store_details` - store_details
+        * `first_product` - first_product
+        * `shipping` - shipping
+        * `payment` - payment
+    KindEnum:
+      enum:
+      - renewal
+      - upgrade
+      type: string
+      description: |-
+        * `renewal` - Renewal
+        * `upgrade` - Upgrade
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    Member:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        role:
+          $ref: '#/components/schemas/RoleRef'
+        status:
+          allOf:
+          - $ref: '#/components/schemas/MemberStatusEnum'
+          readOnly: true
+        invited_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - email
+      - full_name
+      - id
+      - invited_at
+      - role
+      - status
+    MemberStatusEnum:
+      enum:
+      - invited
+      - active
+      - removed
+      type: string
+      description: |-
+        * `invited` - Invited
+        * `active` - Active
+        * `removed` - Removed
+    Money:
+      type: object
+      description: Schema twin of MoneyField, for OpenAPI.
+      properties:
+        amount:
+          type: integer
+        currency:
+          type: string
+        formatted:
+          type: string
+      required:
+      - amount
+      - currency
+      - formatted
+    Onboarding:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/TenantStatusEnum'
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/OnboardingStep'
+        email_verified:
+          type: boolean
+        blockers:
+          type: array
+          items:
+            type: string
+        can_publish:
+          type: boolean
+      required:
+      - blockers
+      - can_publish
+      - email_verified
+      - status
+      - steps
+    OnboardingStep:
+      type: object
+      properties:
+        key:
+          $ref: '#/components/schemas/KeyEnum'
+        done:
+          type: boolean
+        done_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - done
+      - done_at
+      - key
+    PaginatedInvoiceList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Invoice'
+    PasswordResetConfirm:
+      type: object
+      properties:
+        uid:
+          type: string
+        token:
+          type: string
+        new_password:
+          type: string
+          writeOnly: true
+      required:
+      - new_password
+      - token
+      - uid
+    PatchedMemberUpdate:
+      type: object
+      properties:
+        role_id:
+          type: string
+          format: uuid
+    Permission:
+      type: object
+      properties:
+        code:
+          type: string
+        description:
+          type: string
+        owner_only:
+          type: boolean
+      required:
+      - code
+      - description
+      - owner_only
+    Plan:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        price_monthly:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        price_yearly:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        limits:
+          description: 'products, staff, orders_per_month, storage_mb: integer or
+            null (no limit); custom_domain, custom_roles: true/false.'
+      required:
+      - code
+      - name
+      - price_monthly
+      - price_yearly
+    Register:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+      required:
+      - email
+      - full_name
+      - password
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        key:
+          type: string
+          readOnly: true
+        is_system:
+          type: boolean
+          readOnly: true
+        permissions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - id
+      - is_system
+      - key
+      - name
+      - permissions
+    RoleInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 60
+        permissions:
+          type: array
+          items:
+            type: string
+            maxLength: 40
+      required:
+      - name
+      - permissions
+    RoleRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - id
+      - name
+    Signup:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+        store_name:
+          type: string
+          maxLength: 120
+        slug:
+          type: string
+          maxLength: 30
+      required:
+      - email
+      - full_name
+      - password
+      - slug
+      - store_name
+    SignupSession:
+      type: object
+      properties:
+        access:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+        tenant:
+          $ref: '#/components/schemas/Tenant'
+      required:
+      - access
+      - tenant
+      - user
+    SlugAvailability:
+      type: object
+      properties:
+        slug:
+          type: string
+        available:
+          type: boolean
+        reason:
+          type: string
+          nullable: true
+      required:
+      - available
+      - reason
+      - slug
+    StoreDetails:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        contact_email:
+          type: string
+          format: email
+        contact_phone:
+          type: string
+          maxLength: 32
+        pan_vat_no:
+          type: string
+          default: ''
+          maxLength: 20
+        address:
+          type: string
+          default: ''
+          maxLength: 255
+      required:
+      - contact_email
+      - contact_phone
+      - name
+    StoreInfo:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        is_open:
+          type: boolean
+      required:
+      - is_open
+      - name
+      - slug
+    Subscription:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
+        plan:
+          $ref: '#/components/schemas/Plan'
+        interval:
+          $ref: '#/components/schemas/IntervalEnum'
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        trial_ends_at:
+          type: string
+          format: date-time
+          nullable: true
+        scheduled_plan:
+          allOf:
+          - $ref: '#/components/schemas/Plan'
+          nullable: true
+        scheduled_interval:
+          oneOf:
+          - $ref: '#/components/schemas/IntervalEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        cancel_at_period_end:
+          type: boolean
+        usage:
+          type: array
+          items:
+            $ref: '#/components/schemas/Usage'
+      required:
+      - period_end
+      - period_start
+      - plan
+      - scheduled_plan
+      - status
+      - usage
+    SubscriptionStatusEnum:
+      enum:
+      - trialing
+      - active
+      - past_due
+      - cancelled
+      - expired
+      type: string
+      description: |-
+        * `trialing` - Trialing
+        * `active` - Active
+        * `past_due` - Past Due
+        * `cancelled` - Cancelled
+        * `expired` - Expired
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TenantStatusEnum'
+          readOnly: true
+        pan_vat_no:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - name
+      - pan_vat_no
+      - slug
+      - status
+    TenantStatusEnum:
+      enum:
+      - onboarding
+      - active
+      - suspended
+      - closed
+      type: string
+      description: |-
+        * `onboarding` - Onboarding
+        * `active` - Active
+        * `suspended` - Suspended
+        * `closed` - Closed
+    Token:
+      type: object
+      properties:
+        token:
+          type: string
+      required:
+      - token
+    Usage:
+      type: object
+      properties:
+        resource:
+          type: string
+        current:
+          type: integer
+        limit:
+          type: integer
+          nullable: true
+      required:
+      - current
+      - limit
+      - resource
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone_e164:
+          type: string
+          readOnly: true
+        is_platform_admin:
+          type: boolean
+          readOnly: true
+        email_verified:
+          type: boolean
+          readOnly: true
+      required:
+      - email
+      - email_verified
+      - full_name
+      - id
+      - is_platform_admin
+      - phone_e164
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

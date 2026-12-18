@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dev-only credentials for the local docker stack"
+paths = ['''backend/\.env\.(docker|example)$''', '''docker/postgres/.*\.sql$''']
