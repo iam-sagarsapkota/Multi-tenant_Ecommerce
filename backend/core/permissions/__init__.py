@@ -61,9 +61,22 @@ SYSTEM_ROLES: dict[str, frozenset[str]] = {
 }
 
 
+def read_write(view: str, edit: str) -> dict[str, tuple[str, ...]]:
+    """required_permissions for a resource: `view` to read it, `edit` to change it."""
+    return {"GET": (view,), "POST": (edit,), "PUT": (edit,), "PATCH": (edit,), "DELETE": (edit,)}
+
+
+def codes_for(required: Any, method: str) -> tuple[str, ...] | None:
+    """`required_permissions` is a tuple (every method) or a dict by HTTP method.
+    HEAD and OPTIONS follow GET; a method the dict doesn't list gets None (refused)."""
+    if not isinstance(required, dict):
+        return required
+    return required.get("GET" if method in ("HEAD", "OPTIONS") else method)
+
+
 class HasPermission(BasePermission):
     """FR-RBAC-05. On the merchant surface (TenantMiddleware sets request.membership) a view
-    must declare `required_permissions`; a view that forgets is refused (fail closed)."""
+    must declare `required_permissions`; a view or method that has none is refused (fail closed)."""
 
     message = "You don't have permission to do this."
 
@@ -71,5 +84,5 @@ class HasPermission(BasePermission):
         membership = getattr(request, "membership", None)
         if membership is None:  # auth, storefront and platform surfaces
             return True
-        required = getattr(view, "required_permissions", None)
+        required = codes_for(getattr(view, "required_permissions", None), request.method or "")
         return required is not None and set(required) <= membership.permissions

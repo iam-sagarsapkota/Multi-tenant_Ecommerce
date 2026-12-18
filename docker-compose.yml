@@ -50,6 +50,7 @@ services:
     <<: *backend
     command: >
       sh -c "DATABASE_URL=$$MIGRATE_DATABASE_URL python manage.py migrate --noinput &&
+             python manage.py setup_storage &&
              gunicorn config.wsgi --bind 0.0.0.0:8000 --reload --workers 2"
     environment: { DJANGO_SETTINGS_MODULE: config.settings.dev }
     ports: ["8000:8000"]

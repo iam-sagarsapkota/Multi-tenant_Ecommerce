@@ -25,7 +25,7 @@ check_untyped_defs = true
 exclude = ["migrations/"]
 
 [[tool.mypy.overrides]]
-module = ["environ.*", "celery.*", "factory.*"]
+module = ["environ.*", "celery.*", "factory.*", "boto3.*", "botocore.*"]
 ignore_missing_imports = true
 
 # factory_boy and regex matches are untyped noise in tests; keep the rest of the checks.

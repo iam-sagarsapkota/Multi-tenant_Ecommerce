@@ -9,3 +9,6 @@ gunicorn
 djangorestframework-simplejwt
 python-dateutil
 fpdf2
+boto3
+pillow
+nh3

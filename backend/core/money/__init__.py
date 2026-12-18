@@ -3,6 +3,7 @@
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 CURRENCY = "NPR"
@@ -42,3 +43,8 @@ class MoneySerializer(serializers.Serializer[None]):
     amount = serializers.IntegerField()
     currency = serializers.CharField()
     formatted = serializers.CharField()
+
+
+@extend_schema_field(MoneySerializer)
+class Money(MoneyField):
+    """MoneyField documented in the OpenAPI schema as the Money object."""

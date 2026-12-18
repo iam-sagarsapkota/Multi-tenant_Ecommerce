@@ -457,6 +457,119 @@ paths:
               schema:
                 $ref: '#/components/schemas/Subscription'
           description: ''
+  /api/v1/merchant/categories/:
+    get:
+      operationId: merchant_categories_list
+      description: The whole tree as a flat list (parent_id links), in display order.
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+    post:
+      operationId: merchant_categories_create
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/merchant/categories/{id}/:
+    patch:
+      operationId: merchant_categories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    delete:
+      operationId: merchant_categories_destroy
+      description: Blocked while it has subcategories; its products become uncategorised.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/categories/reorder/:
+    post:
+      operationId: merchant_categories_reorder_create
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reorder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reorder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reorder'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/merchant/onboarding/:
     get:
       operationId: merchant_onboarding_retrieve
@@ -523,6 +636,458 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StoreDetails'
+          description: ''
+  /api/v1/merchant/products/:
+    get:
+      operationId: merchant_products_list
+      parameters:
+      - in: query
+        name: category_id
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Name contains, or exact SKU.
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - active
+          - archived
+          - draft
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductList'
+          description: ''
+    post:
+      operationId: merchant_products_create
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/merchant/products/{id}/:
+    get:
+      operationId: merchant_products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    patch:
+      operationId: merchant_products_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    delete:
+      operationId: merchant_products_destroy
+      description: Drafts only; archive anything else (409 archive_instead).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/products/{id}/images/:
+    post:
+      operationId: merchant_products_images_create
+      description: 'Step 2: attach the uploaded file. It shows status=processing until
+        the resizes exist.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImageCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ImageCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImageCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/merchant/products/{id}/images/{image_id}/:
+    patch:
+      operationId: merchant_products_images_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedImageUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedImageUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedImageUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    delete:
+      operationId: merchant_products_images_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/products/{id}/images/reorder/:
+    post:
+      operationId: merchant_products_images_reorder_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImageReorder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ImageReorder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImageReorder'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/merchant/products/{id}/images/upload-url/:
+    post:
+      operationId: merchant_products_images_upload_url_create
+      description: 'Step 1 of an image upload: get a presigned POST, then upload the
+        file straight to storage.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadTicket'
+          description: ''
+  /api/v1/merchant/products/{id}/variants/:
+    post:
+      operationId: merchant_products_variants_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VariantInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VariantInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VariantInput'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/merchant/products/{id}/variants/{variant_id}/:
+    patch:
+      operationId: merchant_products_variants_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVariantUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVariantUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVariantUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    delete:
+      operationId: merchant_products_variants_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: variant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/merchant/products/export/:
+    post:
+      operationId: merchant_products_export_create
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/v1/merchant/products/import/:
+    post:
+      operationId: merchant_products_import_create
+      description: Runs in the background; poll the job for the result and the error
+        report.
+      tags:
+      - merchant
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImportUpload'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/v1/merchant/products/jobs/{id}/:
+    get:
+      operationId: merchant_products_jobs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - merchant
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
           description: ''
   /api/v1/merchant/staff/invitations/:
     post:
@@ -791,6 +1356,54 @@ components:
     BlankEnum:
       enum:
       - ''
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        position:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+      required:
+      - id
+      - is_active
+      - name
+      - parent_id
+      - position
+      - slug
+    CategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        slug:
+          type: string
+          maxLength: 140
+        is_active:
+          type: boolean
+      required:
+      - name
     ChangePlan:
       type: object
       properties:
@@ -801,6 +1414,16 @@ components:
       required:
       - interval
       - plan_code
+    ContentTypeEnum:
+      enum:
+      - image/jpeg
+      - image/png
+      - image/webp
+      type: string
+      description: |-
+        * `image/jpeg` - image/jpeg
+        * `image/png` - image/png
+        * `image/webp` - image/webp
     CurrentTenant:
       type: object
       description: 'The selected store plus what the caller may do in it (FR-RBAC-06:
@@ -848,6 +1471,94 @@ components:
           format: email
       required:
       - email
+    Image:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ImageStatusEnum'
+          readOnly: true
+        alt:
+          type: string
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+        width:
+          type: integer
+          readOnly: true
+          nullable: true
+        height:
+          type: integer
+          readOnly: true
+          nullable: true
+        urls:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+          description: Public WebP URLs by width (200, 600, 1200) once ready.
+      required:
+      - alt
+      - height
+      - id
+      - position
+      - status
+      - urls
+      - variant_id
+      - width
+    ImageCreate:
+      type: object
+      properties:
+        key:
+          type: string
+          maxLength: 255
+        alt:
+          type: string
+          default: ''
+          maxLength: 200
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - key
+    ImageReorder:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - ids
+    ImageStatusEnum:
+      enum:
+      - processing
+      - ready
+      - failed
+      type: string
+      description: |-
+        * `processing` - Processing
+        * `ready` - Ready
+        * `failed` - Failed
+    ImportUpload:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+      required:
+      - file
     IntervalEnum:
       enum:
       - monthly
@@ -916,7 +1627,7 @@ components:
           type: string
           maxLength: 32
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/InvoiceKindEnum'
         plan:
           type: string
         interval:
@@ -965,6 +1676,14 @@ components:
       - plan
       - total
       - vat
+    InvoiceKindEnum:
+      enum:
+      - renewal
+      - upgrade
+      type: string
+      description: |-
+        * `renewal` - Renewal
+        * `upgrade` - Upgrade
     InvoiceStatusEnum:
       enum:
       - open
@@ -975,6 +1694,70 @@ components:
         * `open` - Open
         * `paid` - Paid
         * `void` - Void
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/JobKindEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/JobStatusEnum'
+          readOnly: true
+        summary:
+          readOnly: true
+        error:
+          type: string
+          readOnly: true
+        result_url:
+          type: string
+          nullable: true
+          readOnly: true
+          description: 'Export: the CSV. Import: the error report, if any rows failed.
+            Link valid 1 hour.'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        finished_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - error
+      - finished_at
+      - id
+      - kind
+      - result_url
+      - status
+      - summary
+    JobKindEnum:
+      enum:
+      - import
+      - export
+      type: string
+      description: |-
+        * `import` - Import
+        * `export` - Export
+    JobStatusEnum:
+      enum:
+      - pending
+      - running
+      - done
+      - failed
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `running` - Running
+        * `done` - Done
+        * `failed` - Failed
     KeyEnum:
       enum:
       - store_details
@@ -987,14 +1770,6 @@ components:
         * `first_product` - first_product
         * `shipping` - shipping
         * `payment` - payment
-    KindEnum:
-      enum:
-      - renewal
-      - upgrade
-      type: string
-      description: |-
-        * `renewal` - Renewal
-        * `upgrade` - Upgrade
     Login:
       type: object
       properties:
@@ -1100,6 +1875,22 @@ components:
       - done
       - done_at
       - key
+    Option:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 40
+        values:
+          type: array
+          items:
+            type: string
+            maxLength: 60
+          maxItems: 100
+          minItems: 1
+      required:
+      - name
+      - values
     PaginatedInvoiceList:
       type: object
       required:
@@ -1119,6 +1910,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Invoice'
+    PaginatedProductList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
     PasswordResetConfirm:
       type: object
       properties:
@@ -1133,12 +1943,97 @@ components:
       - new_password
       - token
       - uid
+    PatchedCategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        slug:
+          type: string
+          maxLength: 140
+        is_active:
+          type: boolean
+    PatchedImageUpdate:
+      type: object
+      properties:
+        alt:
+          type: string
+          maxLength: 200
+        variant_id:
+          type: string
+          format: uuid
+          nullable: true
     PatchedMemberUpdate:
       type: object
       properties:
         role_id:
           type: string
           format: uuid
+    PatchedProductUpdate:
+      type: object
+      description: Send only what changes, plus the `version` you last read (stale
+        → 409).
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          maxLength: 220
+        description:
+          type: string
+          maxLength: 50000
+        status:
+          $ref: '#/components/schemas/ProductStatusEnum'
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        is_taxable:
+          type: boolean
+        seo:
+          $ref: '#/components/schemas/Seo'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+        version:
+          type: integer
+          minimum: 1
+    PatchedVariantUpdate:
+      type: object
+      description: Amounts in paisa (integer), like every API amount.
+      properties:
+        sku:
+          type: string
+          maxLength: 64
+        options:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 60
+        price:
+          type: integer
+          minimum: 0
+        compare_at_price:
+          type: integer
+          minimum: 0
+          nullable: true
+        cost:
+          type: integer
+          minimum: 0
+          nullable: true
+        weight_g:
+          type: integer
+          minimum: 0
+          nullable: true
+        is_default:
+          type: boolean
     Permission:
       type: object
       properties:
@@ -1178,6 +2073,119 @@ components:
       - name
       - price_monthly
       - price_yearly
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+          readOnly: true
+          description: Sanitised HTML.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProductStatusEnum'
+          readOnly: true
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        is_taxable:
+          type: boolean
+          readOnly: true
+        seo:
+          $ref: '#/components/schemas/Seo'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+        version:
+          type: integer
+          readOnly: true
+          description: Optimistic concurrency (PRD §9).
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Variant'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category_id
+      - created_at
+      - description
+      - id
+      - images
+      - is_taxable
+      - name
+      - options
+      - seo
+      - slug
+      - status
+      - updated_at
+      - variants
+      - version
+    ProductCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          maxLength: 220
+        description:
+          type: string
+          maxLength: 50000
+        status:
+          $ref: '#/components/schemas/ProductStatusEnum'
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        is_taxable:
+          type: boolean
+        seo:
+          $ref: '#/components/schemas/Seo'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantInput'
+      required:
+      - name
+      - variants
+    ProductStatusEnum:
+      enum:
+      - draft
+      - active
+      - archived
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `active` - Active
+        * `archived` - Archived
     Register:
       type: object
       properties:
@@ -1194,6 +2202,21 @@ components:
       - email
       - full_name
       - password
+    Reorder:
+      type: object
+      description: Every sibling's id, in the new order (drag-to-reorder).
+      properties:
+        parent_id:
+          type: string
+          format: uuid
+          nullable: true
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - ids
     Role:
       type: object
       properties:
@@ -1246,6 +2269,17 @@ components:
       required:
       - id
       - name
+    Seo:
+      type: object
+      properties:
+        title:
+          type: string
+          default: ''
+          maxLength: 70
+        description:
+          type: string
+          default: ''
+          maxLength: 320
     Signup:
       type: object
       properties:
@@ -1434,6 +2468,44 @@ components:
           type: string
       required:
       - token
+    UploadRequest:
+      type: object
+      properties:
+        content_type:
+          $ref: '#/components/schemas/ContentTypeEnum'
+        size:
+          type: integer
+          minimum: 1
+          description: File size in bytes (max 5 MB).
+      required:
+      - content_type
+      - size
+    UploadTicket:
+      type: object
+      description: 'POST the file to upload.url as multipart form data: every upload.fields
+        entry, then `file`.'
+      properties:
+        key:
+          type: string
+        upload:
+          type: object
+          properties:
+            url:
+              type: string
+              format: uri
+            fields:
+              type: object
+              additionalProperties:
+                type: string
+          required:
+          - url
+          - fields
+        expires_in:
+          type: integer
+      required:
+      - expires_in
+      - key
+      - upload
     Usage:
       type: object
       properties:
@@ -1478,6 +2550,80 @@ components:
       - id
       - is_platform_admin
       - phone_e164
+    Variant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sku:
+          type: string
+          readOnly: true
+        options:
+          type: object
+          additionalProperties:
+            type: string
+        price:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+        compare_at_price:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+          nullable: true
+        cost:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          readOnly: true
+          nullable: true
+        weight_g:
+          type: integer
+          readOnly: true
+          nullable: true
+        is_default:
+          type: boolean
+          readOnly: true
+      required:
+      - compare_at_price
+      - cost
+      - id
+      - is_default
+      - options
+      - price
+      - sku
+      - weight_g
+    VariantInput:
+      type: object
+      description: Amounts in paisa (integer), like every API amount.
+      properties:
+        sku:
+          type: string
+          maxLength: 64
+        options:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 60
+        price:
+          type: integer
+          minimum: 0
+        compare_at_price:
+          type: integer
+          minimum: 0
+          nullable: true
+        cost:
+          type: integer
+          minimum: 0
+          nullable: true
+        weight_g:
+          type: integer
+          minimum: 0
+          nullable: true
+      required:
+      - price
+      - sku
   securitySchemes:
     jwtAuth:
       type: http

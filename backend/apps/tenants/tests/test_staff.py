@@ -71,7 +71,8 @@ def test_every_merchant_view_declares_known_permissions():
     for route, view in merchant:
         declared = getattr(view, "required_permissions", None)
         assert declared is not None, f"{route} ({view.__name__}) must declare required_permissions"
-        assert set(declared) <= PERMISSIONS.keys(), route
+        codes = [c for v in declared.values() for c in v] if isinstance(declared, dict) else declared
+        assert set(codes) <= PERMISSIONS.keys(), route
 
 
 def test_system_roles_use_known_codes_and_keep_owner_only_codes_for_owners():
@@ -92,6 +93,17 @@ def test_has_permission_fails_closed_when_a_merchant_view_forgets_to_declare(sto
         pass
 
     assert HasPermission().has_permission(request, Forgetful()) is False
+
+    class ReadOnly:
+        required_permissions = {"GET": ()}
+
+    assert HasPermission().has_permission(request, ReadOnly()) is True
+    head = APIRequestFactory().head("/")
+    head.membership = store_a.membership
+    assert HasPermission().has_permission(head, ReadOnly()) is True
+    post = APIRequestFactory().post("/")
+    post.membership = store_a.membership
+    assert HasPermission().has_permission(post, ReadOnly()) is False  # unlisted method: refused
     request.membership = None  # non-merchant surfaces are not checked here
     assert HasPermission().has_permission(request, Forgetful()) is True
 
@@ -319,7 +331,7 @@ def test_seat_limit_counts_staff_and_pending_invites_but_not_owners(api, store_a
     }
     assert invite("co-owner@shop.np", owner).status_code == 201  # owners don't use a seat
     usage = api.get("/api/v1/merchant/billing/subscription/", **store_a.headers()).json()["usage"]
-    assert usage == [{"resource": "staff", "current": 1, "limit": 1}]
+    assert {"resource": "staff", "current": 1, "limit": 1} in usage
     with freeze_time(timezone.now() + timedelta(hours=73)):  # an expired invite frees its seat
         assert invite("two@shop.np", staff_role).status_code == 201
 

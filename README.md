@@ -79,6 +79,8 @@ backend/
   apps/tenants/      tenants, domains, memberships, roles, staff invitations, sign-up, onboarding
   core/permissions/  RBAC permission codes, system roles, HasPermission
   apps/billing/      plans, subscriptions, invoices, limits, renewal jobs
+  apps/catalog/      categories, products, variants, images, CSV import/export
+  core/storage/      S3/MinIO uploads (presigned POST) and downloads
   tests/             cross-module tests: tenancy, isolation harness, audit
 frontend/
   apps/storefront  apps/merchant  apps/admin

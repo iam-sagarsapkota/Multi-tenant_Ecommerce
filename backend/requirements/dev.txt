@@ -31,6 +31,15 @@ billiard==4.3.2
     # via
     #   -c base.txt
     #   celery
+boto3==1.45.3
+    # via
+    #   -c base.txt
+    #   -r base.in
+botocore==1.45.3
+    # via
+    #   -c base.txt
+    #   boto3
+    #   s3transfer
 celery==5.7.0
     # via
     #   -c base.txt
@@ -129,6 +138,11 @@ inflection==0.6.1
     #   drf-spectacular
 iniconfig==2.3.1
     # via pytest
+jmespath==1.1.0
+    # via
+    #   -c base.txt
+    #   boto3
+    #   botocore
 jsonschema==4.26.0
     # via
     #   -c base.txt
@@ -151,6 +165,10 @@ mypy-extensions==1.2.0
     # via
     #   librt
     #   mypy
+nh3==0.3.8
+    # via
+    #   -c base.txt
+    #   -r base.in
 nodeenv==1.12.0
     # via pre-commit
 packaging==26.3
@@ -164,6 +182,7 @@ pathspec==1.1.1
 pillow==13.0.0
     # via
     #   -c base.txt
+    #   -r base.in
     #   fpdf2
 platformdirs==4.15.1
     # via virtualenv
@@ -208,6 +227,7 @@ python-dateutil==2.9.0.post0
     # via
     #   -c base.txt
     #   -r base.in
+    #   botocore
     #   celery
     #   freezegun
 python-discovery==1.9.14
@@ -233,6 +253,10 @@ rpds-py==2026.9.1
     #   referencing
 ruff==0.17.7
     # via -r dev.in
+s3transfer==0.19.4
+    # via
+    #   -c base.txt
+    #   boto3
 six==1.17.0
     # via
     #   -c base.txt
@@ -263,6 +287,10 @@ uritemplate==4.2.0
     # via
     #   -c base.txt
     #   drf-spectacular
+urllib3==2.8.1
+    # via
+    #   -c base.txt
+    #   botocore
 vine==5.1.0
     # via
     #   -c base.txt

@@ -362,6 +362,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/merchant/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The whole tree as a flat list (parent_id links), in display order. */
+        get: operations["merchant_categories_list"];
+        put?: never;
+        post: operations["merchant_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/categories/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Blocked while it has subcategories; its products become uncategorised. */
+        delete: operations["merchant_categories_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["merchant_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/merchant/categories/reorder/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchant_categories_reorder_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/merchant/onboarding/": {
         parameters: {
             query?: never;
@@ -403,6 +453,186 @@ export interface paths {
         };
         get: operations["merchant_onboarding_store_details_retrieve"];
         put: operations["merchant_onboarding_store_details_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchant_products_list"];
+        put?: never;
+        post: operations["merchant_products_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchant_products_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Drafts only; archive anything else (409 archive_instead). */
+        delete: operations["merchant_products_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["merchant_products_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/images/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Step 2: attach the uploaded file. It shows status=processing until the resizes exist. */
+        post: operations["merchant_products_images_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/images/{image_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["merchant_products_images_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["merchant_products_images_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/images/reorder/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchant_products_images_reorder_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/images/upload-url/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Step 1 of an image upload: get a presigned POST, then upload the file straight to storage. */
+        post: operations["merchant_products_images_upload_url_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/variants/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchant_products_variants_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/{id}/variants/{variant_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["merchant_products_variants_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["merchant_products_variants_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/merchant/products/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["merchant_products_export_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/import/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Runs in the background; poll the job for the result and the error report. */
+        post: operations["merchant_products_import_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant/products/jobs/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["merchant_products_jobs_retrieve"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -562,10 +792,34 @@ export interface components {
         };
         /** @enum {unknown} */
         BlankEnum: "";
+        Category: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            parent_id: string | null;
+            readonly name: string;
+            readonly slug: string;
+            readonly position: number;
+            readonly is_active: boolean;
+        };
+        CategoryInput: {
+            name: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            slug?: string;
+            is_active?: boolean;
+        };
         ChangePlan: {
             plan_code: string;
             interval: components["schemas"]["IntervalEnum"];
         };
+        /**
+         * @description * `image/jpeg` - image/jpeg
+         *     * `image/png` - image/png
+         *     * `image/webp` - image/webp
+         * @enum {string}
+         */
+        ContentTypeEnum: "image/jpeg" | "image/png" | "image/webp";
         /** @description The selected store plus what the caller may do in it (FR-RBAC-06: the UI hides the rest). */
         CurrentTenant: {
             /** Format: uuid */
@@ -580,6 +834,42 @@ export interface components {
         Email: {
             /** Format: email */
             email: string;
+        };
+        Image: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly status: components["schemas"]["ImageStatusEnum"];
+            readonly alt: string;
+            readonly position: number;
+            /** Format: uuid */
+            variant_id: string | null;
+            readonly width: number | null;
+            readonly height: number | null;
+            /** @description Public WebP URLs by width (200, 600, 1200) once ready. */
+            readonly urls: {
+                [key: string]: string;
+            };
+        };
+        ImageCreate: {
+            key: string;
+            /** @default  */
+            alt: string;
+            /** Format: uuid */
+            variant_id?: string | null;
+        };
+        ImageReorder: {
+            ids: string[];
+        };
+        /**
+         * @description * `processing` - Processing
+         *     * `ready` - Ready
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        ImageStatusEnum: "processing" | "ready" | "failed";
+        ImportUpload: {
+            /** Format: uri */
+            file: string;
         };
         /**
          * @description * `monthly` - Monthly
@@ -612,7 +902,7 @@ export interface components {
             /** Format: uuid */
             readonly id: string;
             number: string;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["InvoiceKindEnum"];
             plan: string;
             interval: components["schemas"]["IntervalEnum"];
             /** Format: date-time */
@@ -631,12 +921,46 @@ export interface components {
             readonly created_at: string;
         };
         /**
+         * @description * `renewal` - Renewal
+         *     * `upgrade` - Upgrade
+         * @enum {string}
+         */
+        InvoiceKindEnum: "renewal" | "upgrade";
+        /**
          * @description * `open` - Open
          *     * `paid` - Paid
          *     * `void` - Void
          * @enum {string}
          */
         InvoiceStatusEnum: "open" | "paid" | "void";
+        Job: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly kind: components["schemas"]["JobKindEnum"];
+            readonly status: components["schemas"]["JobStatusEnum"];
+            readonly summary: unknown;
+            readonly error: string;
+            /** @description Export: the CSV. Import: the error report, if any rows failed. Link valid 1 hour. */
+            readonly result_url: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly finished_at: string | null;
+        };
+        /**
+         * @description * `import` - Import
+         *     * `export` - Export
+         * @enum {string}
+         */
+        JobKindEnum: "import" | "export";
+        /**
+         * @description * `pending` - Pending
+         *     * `running` - Running
+         *     * `done` - Done
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        JobStatusEnum: "pending" | "running" | "done" | "failed";
         /**
          * @description * `store_details` - store_details
          *     * `first_product` - first_product
@@ -645,12 +969,6 @@ export interface components {
          * @enum {string}
          */
         KeyEnum: "store_details" | "first_product" | "shipping" | "payment";
-        /**
-         * @description * `renewal` - Renewal
-         *     * `upgrade` - Upgrade
-         * @enum {string}
-         */
-        KindEnum: "renewal" | "upgrade";
         Login: {
             /** Format: email */
             email: string;
@@ -692,6 +1010,10 @@ export interface components {
             /** Format: date-time */
             done_at: string | null;
         };
+        Option: {
+            name: string;
+            values: string[];
+        };
         PaginatedInvoiceList: {
             /**
              * Format: uri
@@ -705,14 +1027,64 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Invoice"][];
         };
+        PaginatedProductList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Product"][];
+        };
         PasswordResetConfirm: {
             uid: string;
             token: string;
             new_password: string;
         };
+        PatchedCategoryInput: {
+            name?: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            slug?: string;
+            is_active?: boolean;
+        };
+        PatchedImageUpdate: {
+            alt?: string;
+            /** Format: uuid */
+            variant_id?: string | null;
+        };
         PatchedMemberUpdate: {
             /** Format: uuid */
             role_id?: string;
+        };
+        /** @description Send only what changes, plus the `version` you last read (stale → 409). */
+        PatchedProductUpdate: {
+            name?: string;
+            slug?: string;
+            description?: string;
+            status?: components["schemas"]["ProductStatusEnum"];
+            /** Format: uuid */
+            category_id?: string | null;
+            is_taxable?: boolean;
+            seo?: components["schemas"]["Seo"];
+            options?: components["schemas"]["Option"][];
+            version?: number;
+        };
+        /** @description Amounts in paisa (integer), like every API amount. */
+        PatchedVariantUpdate: {
+            sku?: string;
+            options?: {
+                [key: string]: string;
+            };
+            price?: number;
+            compare_at_price?: number | null;
+            cost?: number | null;
+            weight_g?: number | null;
+            is_default?: boolean;
         };
         Permission: {
             code: string;
@@ -727,11 +1099,58 @@ export interface components {
             /** @description products, staff, orders_per_month, storage_mb: integer or null (no limit); custom_domain, custom_roles: true/false. */
             limits?: unknown;
         };
+        Product: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly slug: string;
+            /** @description Sanitised HTML. */
+            readonly description: string;
+            readonly status: components["schemas"]["ProductStatusEnum"];
+            /** Format: uuid */
+            category_id: string | null;
+            readonly is_taxable: boolean;
+            seo: components["schemas"]["Seo"];
+            options: components["schemas"]["Option"][];
+            /** @description Optimistic concurrency (PRD §9). */
+            readonly version: number;
+            variants: components["schemas"]["Variant"][];
+            images: components["schemas"]["Image"][];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        ProductCreate: {
+            name: string;
+            slug?: string;
+            description?: string;
+            status?: components["schemas"]["ProductStatusEnum"];
+            /** Format: uuid */
+            category_id?: string | null;
+            is_taxable?: boolean;
+            seo?: components["schemas"]["Seo"];
+            options?: components["schemas"]["Option"][];
+            variants: components["schemas"]["VariantInput"][];
+        };
+        /**
+         * @description * `draft` - Draft
+         *     * `active` - Active
+         *     * `archived` - Archived
+         * @enum {string}
+         */
+        ProductStatusEnum: "draft" | "active" | "archived";
         Register: {
             /** Format: email */
             email: string;
             password: string;
             full_name: string;
+        };
+        /** @description Every sibling's id, in the new order (drag-to-reorder). */
+        Reorder: {
+            /** Format: uuid */
+            parent_id?: string | null;
+            ids: string[];
         };
         Role: {
             /** Format: uuid */
@@ -749,6 +1168,12 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+        };
+        Seo: {
+            /** @default  */
+            title: string;
+            /** @default  */
+            description: string;
         };
         Signup: {
             /** Format: email */
@@ -826,6 +1251,23 @@ export interface components {
         Token: {
             token: string;
         };
+        UploadRequest: {
+            content_type: components["schemas"]["ContentTypeEnum"];
+            /** @description File size in bytes (max 5 MB). */
+            size: number;
+        };
+        /** @description POST the file to upload.url as multipart form data: every upload.fields entry, then `file`. */
+        UploadTicket: {
+            key: string;
+            upload: {
+                /** Format: uri */
+                url: string;
+                fields: {
+                    [key: string]: string;
+                };
+            };
+            expires_in: number;
+        };
         Usage: {
             resource: string;
             current: number;
@@ -840,6 +1282,30 @@ export interface components {
             readonly phone_e164: string;
             readonly is_platform_admin: boolean;
             readonly email_verified: boolean;
+        };
+        Variant: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly sku: string;
+            options: {
+                [key: string]: string;
+            };
+            readonly price: components["schemas"]["Money"];
+            readonly compare_at_price: components["schemas"]["Money"] | null;
+            readonly cost: components["schemas"]["Money"] | null;
+            readonly weight_g: number | null;
+            readonly is_default: boolean;
+        };
+        /** @description Amounts in paisa (integer), like every API amount. */
+        VariantInput: {
+            sku: string;
+            options?: {
+                [key: string]: string;
+            };
+            price: number;
+            compare_at_price?: number | null;
+            cost?: number | null;
+            weight_g?: number | null;
         };
     };
     responses: never;
@@ -1329,6 +1795,121 @@ export interface operations {
             };
         };
     };
+    merchant_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"][];
+                };
+            };
+        };
+    };
+    merchant_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["CategoryInput"];
+                "multipart/form-data": components["schemas"]["CategoryInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    merchant_categories_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    merchant_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCategoryInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCategoryInput"];
+                "multipart/form-data": components["schemas"]["PatchedCategoryInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    merchant_categories_reorder_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reorder"];
+                "application/x-www-form-urlencoded": components["schemas"]["Reorder"];
+                "multipart/form-data": components["schemas"]["Reorder"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     merchant_onboarding_retrieve: {
         parameters: {
             query?: never;
@@ -1407,6 +1988,396 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StoreDetails"];
+                };
+            };
+        };
+    };
+    merchant_products_list: {
+        parameters: {
+            query?: {
+                category_id?: string;
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Name contains, or exact SKU. */
+                q?: string;
+                status?: "active" | "archived" | "draft";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProductList"];
+                };
+            };
+        };
+    };
+    merchant_products_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProductCreate"];
+                "multipart/form-data": components["schemas"]["ProductCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    merchant_products_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProductUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedProductUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedProductUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_images_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImageCreate"];
+                "application/x-www-form-urlencoded": components["schemas"]["ImageCreate"];
+                "multipart/form-data": components["schemas"]["ImageCreate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_images_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                image_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    merchant_products_images_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                image_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedImageUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedImageUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedImageUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_images_reorder_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImageReorder"];
+                "application/x-www-form-urlencoded": components["schemas"]["ImageReorder"];
+                "multipart/form-data": components["schemas"]["ImageReorder"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_images_upload_url_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadRequest"];
+                "multipart/form-data": components["schemas"]["UploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadTicket"];
+                };
+            };
+        };
+    };
+    merchant_products_variants_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VariantInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["VariantInput"];
+                "multipart/form-data": components["schemas"]["VariantInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_variants_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                variant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    merchant_products_variants_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                variant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedVariantUpdate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedVariantUpdate"];
+                "multipart/form-data": components["schemas"]["PatchedVariantUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Product"];
+                };
+            };
+        };
+    };
+    merchant_products_export_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+        };
+    };
+    merchant_products_import_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ImportUpload"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+        };
+    };
+    merchant_products_jobs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
                 };
             };
         };

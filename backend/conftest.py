@@ -11,6 +11,16 @@ def _clear_cache():
     cache.clear()
 
 
+@pytest.fixture(autouse=True)
+def storage(monkeypatch):
+    """No test talks to S3: every test gets a fresh in-memory bucket."""
+    import core.storage
+
+    fake = core.storage.InMemoryStorage()
+    monkeypatch.setattr(core.storage, "_instance", fake)
+    return fake
+
+
 @pytest.fixture
 def api():
     return APIClient()

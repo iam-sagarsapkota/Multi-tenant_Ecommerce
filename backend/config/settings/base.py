@@ -26,9 +26,11 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "core.audit",
+    "core.storage",
     "apps.accounts",
     "apps.tenants",
     "apps.billing",
+    "apps.catalog",
 ]
 
 MIDDLEWARE = [
@@ -74,6 +76,11 @@ CACHES = {
 }
 CELERY_BROKER_URL = env("CELERY_BROKER_URL")
 CELERY_TASK_DEFAULT_QUEUE = "default"
+# FR-NOT-05 queues. Unlisted tasks go to "default".
+CELERY_TASK_ROUTES = {
+    "apps.catalog.tasks.process_product_image": {"queue": "media"},
+    "apps.catalog.tasks.run_catalog_job": {"queue": "reports"},
+}
 CELERY_TASK_ACKS_LATE = True
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_TIMEZONE = "UTC"
@@ -159,6 +166,10 @@ SPECTACULAR_SETTINGS = {
         "SubscriptionStatusEnum": "apps.billing.models.Subscription.Status",
         "InvoiceStatusEnum": "apps.billing.models.SubscriptionInvoice.Status",
         "IntervalEnum": "apps.billing.models.Interval",
+        "ProductStatusEnum": "apps.catalog.models.Product.Status",
+        "ImageStatusEnum": "apps.catalog.models.ProductImage.Status",
+        "JobStatusEnum": "apps.catalog.models.CatalogJob.Status",
+        "JobKindEnum": "apps.catalog.models.CatalogJob.Kind",
     },
 }
 
@@ -169,3 +180,16 @@ PLATFORM_BILLING = {
     "pan_vat_no": env("PLATFORM_PAN_VAT_NO", default=""),
     "address": env("PLATFORM_ADDRESS", default=""),
 }
+
+# Object storage (S3 API; MinIO in development). Uploads go straight from the browser to the
+# bucket with presigned POSTs (FR-CAT-04); the public endpoint is what browsers can reach.
+S3 = {
+    "endpoint_url": env("S3_ENDPOINT_URL", default=None),
+    "public_endpoint_url": env("S3_PUBLIC_ENDPOINT_URL", default=None),
+    "region": env("S3_REGION", default="us-east-1"),
+    "access_key": env("S3_ACCESS_KEY", default=""),
+    "secret_key": env("S3_SECRET_KEY", default=""),
+    "bucket": env("S3_BUCKET", default="saas-media"),
+}
+# Base URL for public media (CDN in production; PRD §10.2).
+MEDIA_PUBLIC_URL = env("MEDIA_PUBLIC_URL", default="http://localhost:9000/saas-media")

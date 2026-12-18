@@ -35,7 +35,12 @@ def test_subscription_endpoint(api, store_a):
     body = api.get(f"{B}/subscription/", **store_a.headers()).json()
     assert body["status"] == "active" and body["plan"]["code"] == store_a.subscription.plan.code
     # Staff seats register in step 6; the store's only member is an owner, who doesn't use a seat.
-    assert body["usage"] == [{"resource": "staff", "current": 0, "limit": None}]
+    # Counters registered so far: staff (step 6), products and storage_mb (step 7), in limit order.
+    assert body["usage"] == [
+        {"resource": "products", "current": 0, "limit": None},
+        {"resource": "staff", "current": 0, "limit": None},
+        {"resource": "storage_mb", "current": 0, "limit": None},
+    ]
 
 
 def test_change_plan_endpoint(api, store_a):

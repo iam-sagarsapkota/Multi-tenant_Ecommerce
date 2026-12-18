@@ -1,14 +1,8 @@
-from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from core.money import MoneyField, MoneySerializer
+from core.money import Money
 
 from ..models import Interval, Subscription, SubscriptionInvoice, SubscriptionPlan
-
-
-@extend_schema_field(MoneySerializer)
-class Money(MoneyField):
-    pass
 
 
 class PlanSerializer(serializers.ModelSerializer[SubscriptionPlan]):
